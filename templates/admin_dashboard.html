@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员仪表盘</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: auto;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .feedback-item {
+            background-color: #e9ecef;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .feedback-content {
+            flex-grow: 1;
+            margin-right: 10px;
+        }
+        .feedback-actions button {
+            margin-left: 5px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            color: white;
+        }
+        .feedback-actions .delete {
+            background-color: #dc3545;
+        }
+        .feedback-actions .delete:hover {
+            background-color: #c82333;
+        }
+        .feedback-actions .approve {
+            background-color: #28a745;
+        }
+        .feedback-actions .approve:hover {
+            background-color: #218838;
+        }
+        .feedback-actions .flag {
+            background-color: #ffc107;
+            color: #333;
+        }
+        .feedback-actions .flag:hover {
+            background-color: #e0a800;
+        }
+        .feedback-status {
+            font-weight: bold;
+            margin-left: 10px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .status-pending {
+            background-color: #ffc107;
+            color: #333;
+        }
+        .status-approved {
+            background-color: #28a745;
+            color: white;
+        }
+        .status-flagged {
+            background-color: #dc3545;
+            color: white;
+        }
+        .no-feedback {
+            color: #6c757d;
+        }
+        .logout-link {
+            margin-top: 20px;
+            display: block;
+            text-align: right;
+        }
+        .flash-messages {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 15px;
+        }
+        .flash-messages li {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+        .flash-messages li.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>管理员仪表盘</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flash-messages">
+                    {% for category, message in messages %}
+                        <li class="{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        <a href="{{ url_for('admin_logout') }}" class="logout-link">退出登录</a>
+        <hr>
+        {% if feedback_list %}
+            {% for feedback in feedback_list %}
+                <div class="feedback-item">
+                    <div class="feedback-content">{{ feedback.content }}</div>
+                    <div class="feedback-status status-{{ feedback.status }}">
+                        {% if feedback.status == 'pending' %}待处理
+                        {% elif feedback.status == 'approved' %}已通过
+                        {% elif feedback.status == 'flagged' %}已标记
+                        {% endif %}
+                    </div>
+                    <div class="feedback-actions">
+                        <form action="{{ url_for('approve_feedback', feedback_id=feedback.id) }}" method="get" style="display:inline;">
+                            <button type="submit" class="approve">通过</button>
+                        </form>
+                        <form action="{{ url_for('flag_feedback', feedback_id=feedback.id) }}" method="get" style="display:inline;">
+                            <button type="submit" class="flag">标记</button>
+                        </form>
+                        <form action="{{ url_for('delete_feedback', feedback_id=feedback.id) }}" method="get" style="display:inline;">
+                            <button type="submit" class="delete">删除</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-feedback">目前还没有意见。</p>
+        {% endif %}
+    </div>
+</body>
+</html>
