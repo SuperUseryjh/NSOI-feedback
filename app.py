@@ -1,11 +1,12 @@
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 import uuid
+import os
 
 app = Flask(__name__)
-app.secret_key = 'your_secret_key_here' # 在生产环境中请使用一个强随机密钥
+app.secret_key = os.environ.get('SECRET_KEY', 'a_default_secret_key_if_not_set') # 从环境变量读取密钥
 
-ADMIN_USERNAME = 'admin'
-ADMIN_PASSWORD = 'password'
+ADMIN_USERNAME = os.environ.get('ADMIN_USERNAME', 'admin') # 从环境变量读取管理员用户名
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'password') # 从环境变量读取管理员密码
 
 # 简单的内存存储，用于原型
 # feedback_list 中的每个意见将是一个字典：{'id': '...', 'content': '...', 'status': 'pending'}
