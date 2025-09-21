@@ -4,110 +4,237 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>管理员仪表盘</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary-color: #4CAF50; /* 绿色 */
+            --primary-hover-color: #45a049;
+            --secondary-color: #007bff; /* 蓝色 */
+            --secondary-hover-color: #0056b3;
+            --background-color: #f0f2f5;
+            --card-background-color: #ffffff;
+            --text-color: #333333;
+            --light-text-color: #666666;
+            --border-color: #e0e0e0;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --feedback-item-bg: #f9f9f9;
+
+            --status-pending-bg: #ffc107; /* 黄色 */
+            --status-pending-color: #333333;
+            --status-approved-bg: #28a745; /* 绿色 */
+            --status-approved-color: white;
+            --status-flagged-bg: #dc3545; /* 红色 */
+            --status-flagged-color: white;
+
+            --btn-delete-bg: #dc3545;
+            --btn-delete-hover: #c82333;
+            --btn-approve-bg: #28a745;
+            --btn-approve-hover: #218838;
+            --btn-flag-bg: #ffc107;
+            --btn-flag-hover: #e0a800;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            background-color: #f4f4f4;
-        }
-        .container {
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            max-width: 900px;
-            margin: auto;
-        }
-        h1 {
-            color: #333;
-            margin-bottom: 20px;
-        }
-        .feedback-item {
-            background-color: #e9ecef;
-            padding: 15px;
-            margin-bottom: 10px;
-            border-radius: 4px;
+            font-family: 'Noto Sans SC', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start; /* 顶部对齐 */
+            min-height: 100vh;
+            box-sizing: border-box;
+            padding-top: 40px; /* 顶部留白 */
+            padding-bottom: 40px;
         }
-        .feedback-content {
-            flex-grow: 1;
-            margin-right: 10px;
+
+        .container {
+            background-color: var(--card-background-color);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px var(--shadow-color);
+            max-width: 1000px;
+            width: 90%;
+            transition: all 0.3s ease-in-out;
         }
-        .feedback-actions button {
-            margin-left: 5px;
-            padding: 8px 12px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            color: white;
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            font-weight: 700;
+            text-align: center;
         }
-        .feedback-actions .delete {
-            background-color: #dc3545;
-        }
-        .feedback-actions .delete:hover {
-            background-color: #c82333;
-        }
-        .feedback-actions .approve {
-            background-color: #28a745;
-        }
-        .feedback-actions .approve:hover {
-            background-color: #218838;
-        }
-        .feedback-actions .flag {
-            background-color: #ffc107;
-            color: #333;
-        }
-        .feedback-actions .flag:hover {
-            background-color: #e0a800;
-        }
-        .feedback-status {
-            font-weight: bold;
-            margin-left: 10px;
-            padding: 5px 10px;
-            border-radius: 4px;
-            font-size: 0.9em;
-        }
-        .status-pending {
-            background-color: #ffc107;
-            color: #333;
-        }
-        .status-approved {
-            background-color: #28a745;
-            color: white;
-        }
-        .status-flagged {
-            background-color: #dc3545;
-            color: white;
-        }
-        .no-feedback {
-            color: #6c757d;
-        }
+
         .logout-link {
-            margin-top: 20px;
             display: block;
             text-align: right;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-size: 0.95em;
+            transition: color 0.3s ease;
         }
+
+        .logout-link:hover {
+            color: var(--secondary-hover-color);
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 30px 0;
+        }
+
+        .feedback-item {
+            background-color: var(--feedback-item-bg);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .feedback-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .feedback-content {
+            flex-grow: 1;
+            margin-right: 20px;
+            font-size: 1em;
+            line-height: 1.6;
+            word-break: break-word;
+        }
+
+        .feedback-status {
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            white-space: nowrap;
+            margin-left: 10px;
+        }
+
+        .status-pending {
+            background-color: var(--status-pending-bg);
+            color: var(--status-pending-color);
+        }
+        .status-approved {
+            background-color: var(--status-approved-bg);
+            color: var(--status-approved-color);
+        }
+        .status-flagged {
+            background-color: var(--status-flagged-bg);
+            color: var(--status-flagged-color);
+        }
+
+        .feedback-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .feedback-actions button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: white;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .feedback-actions .delete {
+            background-color: var(--btn-delete-bg);
+        }
+        .feedback-actions .delete:hover {
+            background-color: var(--btn-delete-hover);
+            transform: translateY(-1px);
+        }
+        .feedback-actions .approve {
+            background-color: var(--btn-approve-bg);
+        }
+        .feedback-actions .approve:hover {
+            background-color: var(--btn-approve-hover);
+            transform: translateY(-1px);
+        }
+        .feedback-actions .flag {
+            background-color: var(--btn-flag-bg);
+            color: var(--status-pending-color); /* 标记按钮文字颜色与待处理状态一致 */
+        }
+        .feedback-actions .flag:hover {
+            background-color: var(--btn-flag-hover);
+            transform: translateY(-1px);
+        }
+
+        .no-feedback {
+            color: var(--light-text-color);
+            font-style: italic;
+            margin-top: 20px;
+            text-align: center;
+        }
+
         .flash-messages {
             list-style: none;
             padding: 0;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
+            text-align: left;
         }
         .flash-messages li {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-            padding: 8px;
-            border-radius: 4px;
-            margin-bottom: 5px;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+        .flash-messages li.success {
+            background-color: var(--flash-success-bg);
+            color: var(--flash-success-color);
+            border: 1px solid var(--flash-success-border);
         }
         .flash-messages li.error {
-            background-color: #f8d7da;
-            color: #721c24;
-            border-color: #f5c6cb;
+            background-color: var(--flash-error-bg);
+            color: var(--flash-error-color);
+            border: 1px solid var(--flash-error-border);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px;
+                width: 95%;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            .feedback-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .feedback-content {
+                margin-right: 0;
+                margin-bottom: 10px;
+                width: 100%;
+            }
+            .feedback-status {
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+            .feedback-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .feedback-actions button {
+                flex-grow: 1;
+            }
         }
     </style>
 </head>

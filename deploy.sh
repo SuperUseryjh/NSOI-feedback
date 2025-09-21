@@ -1,8 +1,6 @@
 #!/bin/bash
 
 # 默认配置
-REPO_URL="https://github.com/SuperUseryjh/NSOI-feedback.git"
-APP_DIR="nsoi-feedback"
 CONTAINER_NAME="feedback-box-container"
 IMAGE_NAME="feedback-box"
 DEFAULT_PORT="5000"
@@ -52,17 +50,6 @@ stop_and_remove_container() {
     fi
 }
 
-# 辅助函数：删除应用目录
-remove_app_directory() {
-    echo "删除旧的仓库目录 (如果存在)..."
-    if [ -d "${APP_DIR}" ]; then
-        rm -rf "${APP_DIR}"
-        echo "旧目录 ${APP_DIR} 已删除。"
-    else
-        echo "没有找到旧目录 ${APP_DIR}。"
-    fi
-}
-
 # 辅助函数：删除 Docker 镜像
 remove_docker_image() {
     echo "删除 Docker 镜像 (如果存在)..."
@@ -99,21 +86,6 @@ install_app() {
     install_docker
 
     stop_and_remove_container
-    remove_app_directory
-
-    echo "克隆 Git 仓库 ${REPO_URL}..."
-    git clone ${REPO_URL}
-    if [ $? -ne 0 ]; then
-        echo "错误: 克隆仓库失败。"
-        exit 1
-    fi
-
-    echo "进入应用目录 ${APP_DIR}..."
-    cd ${APP_DIR}
-    if [ $? -ne 0 ]; then
-        echo "错误: 无法进入目录 ${APP_DIR}。"
-        exit 1
-    fi
 
     echo "构建 Docker 镜像 ${IMAGE_NAME}..."
     docker build -t ${IMAGE_NAME} .
@@ -149,18 +121,6 @@ update_app() {
     install_docker
 
     stop_and_remove_container
-
-    if [ ! -d "${APP_DIR}" ]; then
-        echo "错误: 应用目录 ${APP_DIR} 不存在。请先安装应用。"
-        return 1
-    fi
-
-    echo "进入应用目录 ${APP_DIR}..."
-    cd ${APP_DIR}
-    if [ $? -ne 0 ]; then
-        echo "错误: 无法进入目录 ${APP_DIR}。"
-        exit 1
-    fi
 
     echo "拉取最新代码..."
     git pull origin master
@@ -207,22 +167,23 @@ uninstall_app() {
     echo "--- 开始卸载意见箱应用 ---"
 
     stop_and_remove_container
-    remove_app_directory
     remove_docker_image
 
     echo "--- 卸载完成！ ---"
-    echo "意见箱应用已从您的系统移除。"
+    echo "意见箱应用的 Docker 组件已从您的系统移除。本地仓库文件保留。"
 }
 
 # 主菜单
 main_menu() {
+    echo "\n--- 意见箱应用管理 ---"
+    echo "请确保您已手动克隆 Git 仓库，并在仓库根目录中运行此脚本。"
     while true; do
-        echo "\n--- 意见箱应用管理 ---"
-        echo "1. 安装应用"
-        echo "2. 更新应用"
-        echo "3. 卸载应用"
+        echo "\n--- 请选择一个操作 ---"
+        echo "1. 安装应用 (首次部署或重新安装)"
+        echo "2. 更新应用 (拉取最新代码并重新部署)"
+        echo "3. 卸载应用 (移除 Docker 容器和镜像)"
         echo "4. 退出"
-        read -p "请选择一个操作 (1-4): " choice
+        read -p "您的选择 (1-4): " choice
 
         case $choice in
             1)
