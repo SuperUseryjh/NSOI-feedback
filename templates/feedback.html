@@ -66,6 +66,28 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
         }
 
+        .feedback-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            font-weight: 700;
+            margin-right: 10px;
+            color: white;
+        }
+
+        .approved-status {
+            background-color: var(--primary-color);
+        }
+
+        .flagged-status {
+            background-color: #ffc107; /* 警告黄色 */
+        }
+
+        .pending-status {
+            background-color: #6c757d; /* 灰色 */
+        }
+
         .no-feedback {
             color: var(--light-text-color);
             font-style: italic;
@@ -103,10 +125,19 @@
 </head>
 <body>
     <div class="container">
-        <h1>已通过的意见</h1>
+        <h1>所有意见</h1>
         {% if feedback_list %}
             {% for feedback in feedback_list %}
-                <div class="feedback-item">{{ feedback.content }}</div>
+                <div class="feedback-item">
+                    {% if feedback.status == 'approved' %}
+                        <span class="feedback-status approved-status">已通过</span>
+                    {% elif feedback.status == 'flagged' %}
+                        <span class="feedback-status flagged-status">已标记</span>
+                    {% else %}
+                        <span class="feedback-status pending-status">待处理</span>
+                    {% endif %}
+                    {{ feedback.content }}
+                </div>
             {% endfor %}
         {% else %}
             <p class="no-feedback">目前还没有已通过的意见。</p>
