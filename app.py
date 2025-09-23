@@ -51,9 +51,13 @@ def submit_feedback():
 
 @app.route('/feedback')
 def show_feedback():
-    # 只显示已通过的意见给普通用户
-    approved_feedback = [f for f in feedback_list if f['status'] == 'approved']
-    return render_template('feedback.html', feedback_list=approved_feedback)
+    # 定义排序优先级
+    status_order = {'approved': 0, 'flagged': 1, 'pending': 2}
+
+    # 对留言进行排序
+    sorted_feedback = sorted(feedback_list, key=lambda f: status_order.get(f['status'], 99))
+
+    return render_template('feedback.html', feedback_list=sorted_feedback)
 
 # --- 管理员功能 ---
 
