@@ -1,15 +1,20 @@
-FROM python:3.9-slim-buster
+# Use an official Node.js runtime as a parent image
+FROM node:18-alpine
 
+# Set the working directory in the container
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Copy package.json and package-lock.json to the working directory
+COPY package*.json ./
 
+# Install any needed packages specified in package.json
+RUN npm install
+
+# Copy the rest of the application code to the working directory
 COPY . .
 
-EXPOSE 5000
+# Expose the port the app runs on
+EXPOSE 3000
 
-ENV FLASK_APP=app.py
-ENV FLASK_RUN_HOST=0.0.0.0
-
-CMD ["flask", "run"]
+# Define the command to run the app
+CMD [ "node", "server.js" ]

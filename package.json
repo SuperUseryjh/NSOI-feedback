@@ -1,0 +1,28 @@
+{
+  "name": "nsoi-feedback",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SuperUseryjh/NSOI-feedback.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/SuperUseryjh/NSOI-feedback/issues"
+  },
+  "homepage": "https://github.com/SuperUseryjh/NSOI-feedback#readme",
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "dotenv": "^17.2.2",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "ioredis": "^5.8.0"
+  },
+  "description": ""
+}

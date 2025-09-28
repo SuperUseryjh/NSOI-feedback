@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>所有意见反馈</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #0056b3;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .feedback-item {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .feedback-content {
+            flex-grow: 1;
+            margin-right: 10px;
+        }
+        .feedback-status {
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 3px;
+            color: white;
+            font-size: 0.9em;
+        }
+        .status-pending {
+            background-color: #ffc107; /* Yellow */
+        }
+        .status-approved {
+            background-color: #28a745; /* Green */
+        }
+        .status-flagged {
+            background-color: #dc3545; /* Red */
+        }
+        .no-feedback {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+            border: 1px dashed #ccc;
+            border-radius: 5px;
+        }
+        .nav-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .nav-links a {
+            color: #007bff;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>所有意见反馈</h1>
+
+        <% if (feedback_list && feedback_list.length > 0) { %>
+            <% feedback_list.forEach(function(feedback) { %>
+                <div class="feedback-item">
+                    <div class="feedback-content">
+                        <%= feedback.content %>
+                    </div>
+                    <div class="feedback-status status-<%= feedback.status %>">
+                        <%= feedback.status === 'pending' ? '待处理' : (feedback.status === 'approved' ? '已通过' : '已标记') %>
+                    </div>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <p class="no-feedback">目前还没有意见反馈。</p>
+        <% } %>
+
+        <div class="nav-links">
+            <a href="/">返回首页</a>
+            <a href="/admin/login">管理员登录</a>
+        </div>
+    </div>
+</body>
+</html>

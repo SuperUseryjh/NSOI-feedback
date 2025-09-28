@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      # These should ideally be set in a .env file and loaded by the app
+      # For Docker Compose, you can also use environment variables directly or an env_file
+      SECRET_KEY: your_super_secret_key_here
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: password
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    depends_on:
+      - redis
+    volumes:
+      - .:/app # Mount the current directory into the container for live development (optional)
+      - /app/node_modules # Exclude node_modules from the bind mount
+
+  redis:
+    image: redis:6-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data # Mount a named volume for Redis data persistence
+    command: redis-server --appendonly yes # Enable AOF persistence
+
+volumes:
+  redis_data:
